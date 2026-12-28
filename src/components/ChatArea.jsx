@@ -11,7 +11,7 @@ const SUGGESTED_PROMPTS = [
 /**
  * Scrollable conversation area displaying messages between the user and the NLP chatbot.
  */
-export default function ChatArea({ messages, isTyping, onSelectPrompt }) {
+export default function ChatArea({ messages, isTyping, onSelectPrompt, userName }) {
   const bottomRef = useRef(null);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export default function ChatArea({ messages, isTyping, onSelectPrompt }) {
               <div className={`message-bubble ${isUser ? 'bubble-user' : 'bubble-bot'}`}>
                 <div className="message-meta">
                   <span className="message-author">
-                    {isUser ? 'You' : 'KhushiNLP'}
+                    {isUser ? userName || 'You' : 'KhushiNLP'}
                   </span>
                   <span className="message-time">{msg.timestamp}</span>
                 </div>

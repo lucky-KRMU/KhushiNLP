@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import ChatArea from './components/ChatArea';
 import ChatForm from './components/ChatForm';
 import Footer from './components/Footer';
+import NamePromptModal from './components/NamePromptModal';
 import './App.css';
 
 const formatTime = () =>
@@ -85,6 +86,14 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('khushinlp-theme') || 'dark';
   });
+  const [userName, setUserName] = useState(() => {
+    return localStorage.getItem('khushinlp-username') || '';
+  });
+
+  const handleSaveName = (name) => {
+    localStorage.setItem('khushinlp-username', name);
+    setUserName(name);
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -142,6 +151,7 @@ export default function App() {
               messages={messages}
               isTyping={isTyping}
               onSelectPrompt={handleSendMessage}
+              userName={userName}
             />
             <ChatForm onSendMessage={handleSendMessage} disabled={isTyping} />
           </div>
@@ -149,6 +159,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {!userName && <NamePromptModal onSaveName={handleSaveName} />}
     </div>
   );
 }
