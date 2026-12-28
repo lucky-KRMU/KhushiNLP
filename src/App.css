@@ -191,12 +191,22 @@
 }
 
 /* Main Body */
+.main-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--bg-app);
+  background-image: var(--main-gradient);
+  position: relative;
+}
+
 .main-container {
   flex: 1;
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 1.25rem 1.25rem 1.5rem;
+  padding: 1.5rem 1.25rem 1.75rem;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -206,10 +216,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 20px;
-  box-shadow: var(--shadow-glow), var(--shadow-card);
+  background: var(--glass-display-bg);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  border: 1px solid var(--glass-display-border);
+  border-radius: 26px;
+  box-shadow: var(--glass-display-highlight), var(--glass-display-shadow);
   overflow: hidden;
   min-height: 520px;
   max-height: calc(100dvh - 150px);
@@ -276,8 +288,11 @@
 }
 
 .bubble-bot {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
+  background: var(--glass-bubble-bot);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-bubble-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
   border-bottom-left-radius: 4px;
   color: var(--text-primary);
 }
@@ -361,9 +376,11 @@
 .suggestions-wrap {
   margin-top: 0.5rem;
   padding: 0.9rem 1rem;
-  border-radius: 14px;
-  background: var(--bg-suggestions);
-  border: 1px dashed var(--border-subtle);
+  border-radius: 16px;
+  background: var(--glass-bubble-bot);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-bubble-border);
 }
 
 .suggestions-label {
@@ -379,11 +396,11 @@
 }
 
 .suggestion-chip {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  background: var(--glass-bubble-bot);
+  border: 1px solid var(--glass-bubble-border);
+  color: var(--text-primary);
   padding: 0.48rem 0.82rem;
-  border-radius: 10px;
+  border-radius: 12px;
   font-size: 0.82rem;
   cursor: pointer;
   text-align: left;

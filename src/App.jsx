@@ -135,14 +135,16 @@ export default function App() {
         onToggleTheme={toggleTheme}
       />
 
-      <main className="main-container">
-        <div className="chat-card">
-          <ChatArea
-            messages={messages}
-            isTyping={isTyping}
-            onSelectPrompt={handleSendMessage}
-          />
-          <ChatForm onSendMessage={handleSendMessage} disabled={isTyping} />
+      <main className="main-stage">
+        <div className="main-container">
+          <div className="chat-card">
+            <ChatArea
+              messages={messages}
+              isTyping={isTyping}
+              onSelectPrompt={handleSendMessage}
+            />
+            <ChatForm onSendMessage={handleSendMessage} disabled={isTyping} />
+          </div>
         </div>
       </main>
 
