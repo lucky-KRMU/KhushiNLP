@@ -25,7 +25,7 @@
   --bg-elevated: var(--grey-850);
   --bg-input: var(--grey-800);
   --bg-navbar: rgba(22, 24, 33, 0.85);
-  --bg-footer: rgba(22, 24, 33, 0.9);
+  --bg-footer: var(--grey-900);
   --bg-suggestions: rgba(37, 40, 54, 0.55);
   --bg-hover-soft: rgba(139, 92, 246, 0.1);
   --bg-intent-badge: rgba(139, 92, 246, 0.14);
@@ -46,18 +46,19 @@
   --shadow-glow: 0 0 28px rgba(124, 58, 237, 0.18);
   --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.35);
 
-  /* Liquid Glass Tokens (Dark) */
+  /* Liquid Glass Tokens (Same Apple Glass Look in Light & Dark) */
   --glass-bg: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.1),
-    rgba(139, 92, 246, 0.06) 50%,
-    rgba(255, 255, 255, 0.04)
+    rgba(255, 255, 255, 0.82),
+    rgba(139, 92, 246, 0.08) 55%,
+    rgba(255, 255, 255, 0.65)
   );
-  --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --glass-tooltip-bg: rgba(28, 31, 44, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(124, 58, 237, 0.08);
+  --glass-shadow: 0 10px 28px rgba(24, 26, 36, 0.1),
+    0 0 0 1px rgba(124, 58, 237, 0.12);
+  --glass-tooltip-bg: rgba(255, 255, 255, 0.92);
 
   /* Main Stage Flowing Gradient (Dark: same shades as light at 0.75 alpha over dark base) */
   --main-gradient: linear-gradient(
@@ -71,19 +72,19 @@
     rgba(240, 171, 252, 0.75) 100%
   );
 
-  /* Apple Glass Display Tokens (Dark) */
+  /* Apple Glass Display Tokens (Same Apple Glass Look in Light & Dark) */
   --glass-display-bg: linear-gradient(
     145deg,
-    rgba(22, 16, 36, 0.56) 0%,
-    rgba(30, 22, 48, 0.42) 50%,
-    rgba(18, 13, 30, 0.58) 100%
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.46) 50%,
+    rgba(255, 255, 255, 0.64) 100%
   );
-  --glass-display-border: rgba(255, 255, 255, 0.22);
-  --glass-display-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-  --glass-display-shadow: 0 24px 60px rgba(10, 4, 22, 0.55);
-  --glass-bubble-bot: rgba(255, 255, 255, 0.09);
-  --glass-bubble-border: rgba(255, 255, 255, 0.16);
+  --glass-display-border: rgba(255, 255, 255, 0.85);
+  --glass-display-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(124, 58, 237, 0.1);
+  --glass-display-shadow: 0 24px 60px rgba(74, 21, 75, 0.18);
+  --glass-bubble-bot: rgba(255, 255, 255, 0.62);
+  --glass-bubble-border: rgba(255, 255, 255, 0.75);
 
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color-scheme: dark;
@@ -95,7 +96,7 @@
   --bg-elevated: #eceef6;
   --bg-input: #f7f8fc;
   --bg-navbar: rgba(255, 255, 255, 0.88);
-  --bg-footer: rgba(255, 255, 255, 0.92);
+  --bg-footer: #ffffff;
   --bg-suggestions: rgba(236, 238, 246, 0.78);
   --bg-hover-soft: rgba(124, 58, 237, 0.08);
   --bg-intent-badge: rgba(124, 58, 237, 0.1);

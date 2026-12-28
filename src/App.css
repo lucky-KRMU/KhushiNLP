@@ -3,26 +3,45 @@
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.14), transparent 38%),
-    radial-gradient(circle at 88% 85%, rgba(147, 51, 234, 0.1), transparent 40%),
-    var(--bg-app);
+  background-color: var(--bg-app);
+  background-image: var(--main-gradient);
 }
 
-/* Navbar */
+/* Keep Apple Glass Display UI (Navbar & Chat Area) identical across light and dark modes */
+.navbar,
+.chat-card {
+  --text-primary: #181a24;
+  --text-secondary: #3f4458;
+  --text-muted: #686e85;
+  --text-accent: #7c3aed;
+  --text-accent-soft: #6d28d9;
+  --border-subtle: rgba(75, 80, 102, 0.16);
+  --border-purple: rgba(124, 58, 237, 0.32);
+  --bg-elevated: #eceef6;
+  --bg-hover-soft: rgba(124, 58, 237, 0.08);
+  --bg-intent-badge: rgba(124, 58, 237, 0.1);
+  --bg-user-avatar: #dfe2ee;
+  --bg-bot-avatar: #ede9fe;
+  --bg-kbd: #e5e7f0;
+}
+
+/* Detached Floating Glass Navbar */
 .navbar {
   position: sticky;
-  top: 0;
+  top: 0.85rem;
   z-index: 20;
-  background: var(--bg-navbar);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-subtle);
+  width: 80%;
+  margin: 0.85rem auto 0;
+  background: var(--glass-display-bg);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  border: 1px solid var(--glass-display-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-display-highlight), var(--glass-display-shadow);
 }
 
 .navbar-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0.9rem 1.5rem;
+  padding: 0.7rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -196,8 +215,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  background-color: var(--bg-app);
-  background-image: var(--main-gradient);
+  background: transparent;
   position: relative;
 }
 
@@ -206,7 +224,7 @@
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 1.75rem;
+  padding: 1.25rem 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -223,8 +241,8 @@
   border-radius: 26px;
   box-shadow: var(--glass-display-highlight), var(--glass-display-shadow);
   overflow: hidden;
-  min-height: 520px;
-  max-height: calc(100dvh - 150px);
+  min-height: 500px;
+  max-height: calc(100dvh - 175px);
 }
 
 /* Chat Area */
