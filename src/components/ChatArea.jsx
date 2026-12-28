@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { User, Tag } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { User, Tag, Copy, Check } from 'lucide-react';
 
 const SUGGESTED_PROMPTS = [
   'What can KhushiNLP help me with?',
@@ -13,6 +13,19 @@ const SUGGESTED_PROMPTS = [
  */
 export default function ChatArea({ messages, isTyping, onSelectPrompt }) {
   const bottomRef = useRef(null);
+  const [copiedId, setCopiedId] = useState(null);
+
+  const handleCopy = async (id, text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      setTimeout(() => {
+        setCopiedId((prev) => (prev === id ? null : prev));
+      }, 1800);
+    } catch {
+      // Clipboard API may be unavailable in non-secure contexts
+    }
+  };
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -43,7 +56,18 @@ export default function ChatArea({ messages, isTyping, onSelectPrompt }) {
                   <span className="message-author">
                     {isUser ? 'You' : 'KhushiNLP'}
                   </span>
-                  <span className="message-time">{msg.timestamp}</span>
+                  <div className="message-meta-right">
+                    <span className="message-time">{msg.timestamp}</span>
+                    <button
+                      type="button"
+                      className="copy-btn"
+                      onClick={() => handleCopy(msg.id, msg.text)}
+                      aria-label={copiedId === msg.id ? 'Copied' : 'Copy message'}
+                      title={copiedId === msg.id ? 'Copied!' : 'Copy message'}
+                    >
+                      {copiedId === msg.id ? <Check size={13} /> : <Copy size={13} />}
+                    </button>
+                  </div>
                 </div>
 
                 <p className="message-text">{msg.text}</p>
