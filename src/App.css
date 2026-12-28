@@ -7,9 +7,10 @@
   background-image: var(--main-gradient);
 }
 
-/* Keep Apple Glass Display UI (Navbar & Chat Area) identical across light and dark modes */
+/* Keep Apple Glass Display UI (Navbar, Chat Area & Footer) identical across light and dark modes */
 .navbar,
-.chat-card {
+.chat-card,
+.footer {
   --text-primary: #181a24;
   --text-secondary: #3f4458;
   --text-muted: #686e85;
@@ -241,8 +242,8 @@
   border-radius: 26px;
   box-shadow: var(--glass-display-highlight), var(--glass-display-shadow);
   overflow: hidden;
-  min-height: 500px;
-  max-height: calc(100dvh - 175px);
+  min-height: 480px;
+  max-height: calc(100dvh - 190px);
 }
 
 /* Chat Area */
@@ -597,23 +598,27 @@
   cursor: not-allowed;
 }
 
-/* Footer */
+/* Detached Floating Glass Footer */
 .footer {
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-footer);
-  padding: 0.9rem 1.5rem;
+  width: 85%;
+  margin: 0 auto 0.85rem;
+  background: var(--glass-display-bg);
+  backdrop-filter: blur(36px) saturate(190%);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  border: 1px solid var(--glass-display-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-display-highlight), var(--glass-display-shadow);
 }
 
 .footer-inner {
-  max-width: 1120px;
-  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
 }
 
 .footer-brand {
