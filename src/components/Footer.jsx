@@ -11,7 +11,7 @@ export default function Footer() {
           &copy; {CURRENT_YEAR} <span className="footer-brand">KhushiNLP</span>. All rights reserved.
         </p>
         <p className="footer-sub">
-          Natural Language Processing &amp; Intent Classification Interface
+          Built with ❤️ @luckythecoder
         </p>
       </div>
     </footer>
