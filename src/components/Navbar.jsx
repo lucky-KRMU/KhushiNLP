@@ -1,4 +1,4 @@
-import { Sparkles, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 /**
  * Top navigation bar featuring the KhushiNLP brand title.
@@ -14,9 +14,11 @@ export default function Navbar({ onClearChat, messageCount }) {
           aria-label="KhushiNLP — Natural language processing"
           onClick={(e) => e.preventDefault()}
         >
-          <span className="brand-icon" aria-hidden="true">
-            <Sparkles size={18} />
-          </span>
+          <img
+            src="/Logo.png"
+            alt="KhushiNLP logo"
+            className="brand-logo"
+          />
           <span className="brand-text">
             <span className="brand-khushi">Khushi</span>
             <span className="brand-nlp-group">
@@ -32,11 +34,6 @@ export default function Navbar({ onClearChat, messageCount }) {
         </a>
 
         <div className="navbar-actions">
-          <div className="status-pill" title="Chatbot is ready">
-            <span className="status-dot" aria-hidden="true" />
-            <span>Intent Engine Ready</span>
-          </div>
-
           {messageCount > 1 && (
             <button
               type="button"
