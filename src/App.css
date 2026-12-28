@@ -290,6 +290,14 @@
   background: var(--bg-bot-avatar);
   color: var(--text-accent-soft);
   border: 1px solid var(--border-purple);
+  overflow: hidden;
+}
+
+.avatar-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .avatar-user {
@@ -307,6 +315,7 @@
 }
 
 .bubble-bot {
+  font-family: 'IBM Plex Serif', serif;
   background: var(--glass-bubble-bot);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -317,6 +326,7 @@
 }
 
 .bubble-user {
+  font-family: 'Rubik', sans-serif;
   background: var(--accent-gradient);
   color: #ffffff;
   border-bottom-right-radius: 4px;

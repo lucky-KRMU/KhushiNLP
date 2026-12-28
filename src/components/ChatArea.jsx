@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Bot, User, Tag } from 'lucide-react';
+import { User, Tag } from 'lucide-react';
 
 const SUGGESTED_PROMPTS = [
   'What can KhushiNLP help me with?',
@@ -29,15 +29,19 @@ export default function ChatArea({ messages, isTyping, onSelectPrompt }) {
               className={`message-row ${isUser ? 'message-row-user' : 'message-row-bot'}`}
             >
               {!isUser && (
-                <div className="avatar avatar-bot" aria-hidden="true">
-                  <Bot size={18} />
+                <div className="avatar avatar-bot">
+                  <img
+                    src="/Logo.png"
+                    alt="KhushiNLP logo"
+                    className="avatar-logo"
+                  />
                 </div>
               )}
 
               <div className={`message-bubble ${isUser ? 'bubble-user' : 'bubble-bot'}`}>
                 <div className="message-meta">
                   <span className="message-author">
-                    {isUser ? 'You' : 'KhushiNLP Bot'}
+                    {isUser ? 'You' : 'KhushiNLP'}
                   </span>
                   <span className="message-time">{msg.timestamp}</span>
                 </div>
@@ -66,8 +70,12 @@ export default function ChatArea({ messages, isTyping, onSelectPrompt }) {
 
         {isTyping && (
           <div className="message-row message-row-bot" aria-live="polite">
-            <div className="avatar avatar-bot" aria-hidden="true">
-              <Bot size={18} />
+            <div className="avatar avatar-bot">
+              <img
+                src="/Logo.png"
+                alt="KhushiNLP logo"
+                className="avatar-logo"
+              />
             </div>
             <div className="message-bubble bubble-bot typing-bubble">
               <span className="typing-dot" />

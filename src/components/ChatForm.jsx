@@ -31,7 +31,7 @@ export default function ChatForm({ onSendMessage, disabled }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Chat with KhushiNLP"
+          placeholder="Chat with KhushiNLP..."
           aria-label="Chat message input"
           disabled={disabled}
         />
