@@ -1,10 +1,12 @@
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, Sun, Moon } from 'lucide-react';
 
 /**
- * Top navigation bar featuring the KhushiNLP brand title.
+ * Top navigation bar featuring the theme toggle logo and KhushiNLP brand title on the left.
  * Hovering or focusing the title smoothly expands "NLP" into "Natural language processing".
  */
-export default function Navbar({ onClearChat, messageCount }) {
+export default function Navbar({ onClearChat, messageCount, theme, onToggleTheme }) {
+  const isLight = theme === 'light';
+
   return (
     <header className="navbar">
       <div className="navbar-inner">
@@ -45,6 +47,16 @@ export default function Navbar({ onClearChat, messageCount }) {
               <span>New Chat</span>
             </button>
           )}
+
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={onToggleTheme}
+            aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+            title={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+          >
+            {isLight ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
         </div>
       </div>
     </header>

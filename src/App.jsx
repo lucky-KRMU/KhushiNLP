@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import ChatArea from './components/ChatArea';
 import ChatForm from './components/ChatForm';
@@ -82,6 +82,18 @@ function generateBotResponse(userText) {
 export default function App() {
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [isTyping, setIsTyping] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('khushinlp-theme') || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('khushinlp-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   const handleSendMessage = (text) => {
     const userMsg = {
@@ -116,7 +128,12 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <Navbar onClearChat={handleClearChat} messageCount={messages.length} />
+      <Navbar
+        onClearChat={handleClearChat}
+        messageCount={messages.length}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <main className="main-container">
         <div className="chat-card">
