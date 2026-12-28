@@ -1,122 +1,135 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Navbar from './components/Navbar';
+import ChatArea from './components/ChatArea';
+import ChatForm from './components/ChatForm';
+import Footer from './components/Footer';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const formatTime = () =>
+  new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const INITIAL_MESSAGE = {
+  id: 'welcome-1',
+  sender: 'bot',
+  text: 'Hello! I am KhushiNLP, your Natural Language Processing assistant. Send me any sentence or question and I will respond and classify its underlying intent.',
+  timestamp: formatTime(),
+  intent: 'greeting',
+  confidence: '99%',
+};
 
-      <div className="ticks"></div>
+const INTENT_RULES = [
+  {
+    intent: 'greeting',
+    confidence: '97%',
+    keywords: ['hello', 'hi', 'hey', 'good morning', 'good evening', 'greetings'],
+    reply:
+      'Hello there! How can I assist you with natural language processing or intent classification today?',
+  },
+  {
+    intent: 'travel_booking',
+    confidence: '95%',
+    keywords: ['book', 'flight', 'hotel', 'ticket', 'trip', 'travel', 'mumbai', 'tokyo'],
+    reply:
+      'It looks like you want to make a travel or reservation request. Once connected to your backend model, this intent can trigger booking workflows automatically.',
+  },
+  {
+    intent: 'account_support',
+    confidence: '94%',
+    keywords: ['password', 'login', 'account', 'reset', 'locked', 'sign in', 'access'],
+    reply:
+      'I detected an account support request. Typically, this routes to password recovery or identity verification services.',
+  },
+  {
+    intent: 'subscription_management',
+    confidence: '93%',
+    keywords: ['cancel', 'subscription', 'plan', 'billing', 'upgrade', 'refund'],
+    reply:
+      'This message maps to subscription and billing management. Your intent classifier can route this directly to billing support.',
+  },
+  {
+    intent: 'nlp_inquiry',
+    confidence: '96%',
+    keywords: ['nlp', 'intent', 'classify', 'khushinlp', 'model', 'what can', 'help'],
+    reply:
+      'KhushiNLP analyzes user utterances, extracts key intent labels, and powers conversational workflows using Natural Language Processing.',
+  },
+];
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+/**
+ * Classifies a user message locally as a preview until the backend API is wired in.
+ */
+function generateBotResponse(userText) {
+  const lower = userText.toLowerCase();
+  const matched = INTENT_RULES.find((rule) =>
+    rule.keywords.some((kw) => lower.includes(kw))
+  );
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  if (matched) {
+    return {
+      text: matched.reply,
+      intent: matched.intent,
+      confidence: matched.confidence,
+    };
+  }
+
+  return {
+    text: `I analyzed your message: "${userText}". While the backend is not connected yet, the NLP pipeline is ready to classify custom intents here.`,
+    intent: 'general_query',
+    confidence: '88%',
+  };
 }
 
-export default App
+export default function App() {
+  const [messages, setMessages] = useState([INITIAL_MESSAGE]);
+  const [isTyping, setIsTyping] = useState(false);
+
+  const handleSendMessage = (text) => {
+    const userMsg = {
+      id: `user-${Date.now()}`,
+      sender: 'user',
+      text,
+      timestamp: formatTime(),
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    setIsTyping(true);
+
+    setTimeout(() => {
+      const result = generateBotResponse(text);
+      const botMsg = {
+        id: `bot-${Date.now()}`,
+        sender: 'bot',
+        text: result.text,
+        intent: result.intent,
+        confidence: result.confidence,
+        timestamp: formatTime(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+      setIsTyping(false);
+    }, 650);
+  };
+
+  const handleClearChat = () => {
+    setMessages([{ ...INITIAL_MESSAGE, timestamp: formatTime() }]);
+    setIsTyping(false);
+  };
+
+  return (
+    <div className="app-shell">
+      <Navbar onClearChat={handleClearChat} messageCount={messages.length} />
+
+      <main className="main-container">
+        <div className="chat-card">
+          <ChatArea
+            messages={messages}
+            isTyping={isTyping}
+            onSelectPrompt={handleSendMessage}
+          />
+          <ChatForm onSendMessage={handleSendMessage} disabled={isTyping} />
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
