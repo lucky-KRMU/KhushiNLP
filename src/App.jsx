@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import ChatArea from './components/ChatArea';
 import ChatForm from './components/ChatForm';
@@ -24,6 +24,8 @@ const INITIAL_MESSAGE = {
 export default function App() {
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [isTyping, setIsTyping] = useState(false);
+  const [isStreaming, setIsStreaming] = useState(false);
+  const streamTimerRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem('khushinlp-theme') || 'dark';
   });
@@ -44,6 +46,74 @@ export default function App() {
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  useEffect(() => {
+    return () => {
+      if (streamTimerRef.current) {
+        clearInterval(streamTimerRef.current);
+      }
+    };
+  }, []);
+
+  const streamBotReply = (fullText, intent, confidence) => {
+    if (streamTimerRef.current) {
+      clearInterval(streamTimerRef.current);
+    }
+
+    const botId = `bot-${Date.now()}`;
+    const words = fullText.split(/\s+/).filter(Boolean);
+
+    if (words.length === 0) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: botId,
+          sender: 'bot',
+          text: fullText,
+          intent,
+          confidence,
+          timestamp: formatTime(),
+        },
+      ]);
+      return;
+    }
+
+    setIsStreaming(true);
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: botId,
+        sender: 'bot',
+        text: words[0],
+        intent,
+        confidence,
+        timestamp: formatTime(),
+      },
+    ]);
+
+    if (words.length === 1) {
+      setIsStreaming(false);
+      return;
+    }
+
+    let wordIndex = 1;
+    streamTimerRef.current = setInterval(() => {
+      wordIndex += 1;
+      const partialText = words.slice(0, wordIndex).join(' ');
+
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === botId ? { ...msg, text: partialText } : msg
+        )
+      );
+
+      if (wordIndex >= words.length) {
+        clearInterval(streamTimerRef.current);
+        streamTimerRef.current = null;
+        setIsStreaming(false);
+      }
+    }, 55);
   };
 
   const handleSendMessage = async (text) => {
@@ -69,31 +139,24 @@ export default function App() {
       }
 
       const data = await response.json();
-      const botMsg = {
-        id: `bot-${Date.now()}`,
-        sender: 'bot',
-        text: data.reply,
-        intent: data.intent,
-        confidence: data.confidence_pct,
-        timestamp: formatTime(),
-      };
-      setMessages((prev) => [...prev, botMsg]);
-    } catch {
-      const botMsg = {
-        id: `bot-${Date.now()}`,
-        sender: 'bot',
-        text: 'Unable to reach the KhushiNLP backend at http://localhost:8000. Please start the FastAPI server and try again.',
-        timestamp: formatTime(),
-      };
-      setMessages((prev) => [...prev, botMsg]);
-    } finally {
       setIsTyping(false);
+      streamBotReply(data.reply, data.intent, data.confidence_pct);
+    } catch {
+      setIsTyping(false);
+      streamBotReply(
+        'Unable to reach the KhushiNLP backend at http://localhost:8000. Please start the FastAPI server and try again.'
+      );
     }
   };
 
   const handleClearChat = () => {
+    if (streamTimerRef.current) {
+      clearInterval(streamTimerRef.current);
+      streamTimerRef.current = null;
+    }
     setMessages([{ ...INITIAL_MESSAGE, timestamp: formatTime() }]);
     setIsTyping(false);
+    setIsStreaming(false);
   };
 
   return (
@@ -116,7 +179,10 @@ export default function App() {
               onSelectPrompt={handleSendMessage}
               userName={userName}
             />
-            <ChatForm onSendMessage={handleSendMessage} disabled={isTyping} />
+            <ChatForm
+              onSendMessage={handleSendMessage}
+              disabled={isTyping || isStreaming}
+            />
           </div>
         </div>
       </main>
