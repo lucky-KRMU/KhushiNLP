@@ -6,6 +6,8 @@ import Footer from './components/Footer';
 import NamePromptModal from './components/NamePromptModal';
 import './App.css';
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 const formatTime = () =>
   new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
@@ -17,68 +19,6 @@ const INITIAL_MESSAGE = {
   intent: 'greeting',
   confidence: '99%',
 };
-
-const INTENT_RULES = [
-  {
-    intent: 'greeting',
-    confidence: '97%',
-    keywords: ['hello', 'hi', 'hey', 'good morning', 'good evening', 'greetings'],
-    reply:
-      'Hello there! How can I assist you with natural language processing or intent classification today?',
-  },
-  {
-    intent: 'travel_booking',
-    confidence: '95%',
-    keywords: ['book', 'flight', 'hotel', 'ticket', 'trip', 'travel', 'mumbai', 'tokyo'],
-    reply:
-      'It looks like you want to make a travel or reservation request. Once connected to your backend model, this intent can trigger booking workflows automatically.',
-  },
-  {
-    intent: 'account_support',
-    confidence: '94%',
-    keywords: ['password', 'login', 'account', 'reset', 'locked', 'sign in', 'access'],
-    reply:
-      'I detected an account support request. Typically, this routes to password recovery or identity verification services.',
-  },
-  {
-    intent: 'subscription_management',
-    confidence: '93%',
-    keywords: ['cancel', 'subscription', 'plan', 'billing', 'upgrade', 'refund'],
-    reply:
-      'This message maps to subscription and billing management. Your intent classifier can route this directly to billing support.',
-  },
-  {
-    intent: 'nlp_inquiry',
-    confidence: '96%',
-    keywords: ['nlp', 'intent', 'classify', 'khushinlp', 'model', 'what can', 'help'],
-    reply:
-      'KhushiNLP analyzes user utterances, extracts key intent labels, and powers conversational workflows using Natural Language Processing.',
-  },
-];
-
-/**
- * Classifies a user message locally as a preview until the backend API is wired in.
- */
-function generateBotResponse(userText) {
-  const lower = userText.toLowerCase();
-  const matched = INTENT_RULES.find((rule) =>
-    rule.keywords.some((kw) => lower.includes(kw))
-  );
-
-  if (matched) {
-    return {
-      text: matched.reply,
-      intent: matched.intent,
-      confidence: matched.confidence,
-    };
-  }
-
-  return {
-    text: `I analyzed your message: "${userText}". While the backend is not connected yet, the NLP pipeline is ready to classify custom intents here.`,
-    intent: 'general_query',
-    confidence: '88%',
-  };
-}
 
 export default function App() {
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -104,7 +44,7 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleSendMessage = (text) => {
+  const handleSendMessage = async (text) => {
     const userMsg = {
       id: `user-${Date.now()}`,
       sender: 'user',
@@ -115,19 +55,38 @@ export default function App() {
     setMessages((prev) => [...prev, userMsg]);
     setIsTyping(true);
 
-    setTimeout(() => {
-      const result = generateBotResponse(text);
+    try {
+      const response = await fetch(`${API_BASE_URL}/predict`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server responded with ${response.status}`);
+      }
+
+      const data = await response.json();
       const botMsg = {
         id: `bot-${Date.now()}`,
         sender: 'bot',
-        text: result.text,
-        intent: result.intent,
-        confidence: result.confidence,
+        text: data.reply,
+        intent: data.intent,
+        confidence: data.confidence_pct,
         timestamp: formatTime(),
       };
       setMessages((prev) => [...prev, botMsg]);
+    } catch {
+      const botMsg = {
+        id: `bot-${Date.now()}`,
+        sender: 'bot',
+        text: 'Unable to reach the KhushiNLP backend at http://localhost:8000. Please start the FastAPI server and try again.',
+        timestamp: formatTime(),
+      };
+      setMessages((prev) => [...prev, botMsg]);
+    } finally {
       setIsTyping(false);
-    }, 650);
+    }
   };
 
   const handleClearChat = () => {
