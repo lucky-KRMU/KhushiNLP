@@ -4,6 +4,7 @@ import ChatArea from './components/ChatArea';
 import ChatForm from './components/ChatForm';
 import Footer from './components/Footer';
 import NamePromptModal from './components/NamePromptModal';
+import SettingsPanel from './components/SettingsPanel';
 import './App.css';
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
@@ -29,6 +30,7 @@ export default function App() {
   const [userName, setUserName] = useState(() => {
     return localStorage.getItem('khushinlp-username') || '';
   });
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   const handleSaveName = (name) => {
     localStorage.setItem('khushinlp-username', name);
@@ -101,9 +103,11 @@ export default function App() {
         messageCount={messages.length}
         theme={theme}
         onToggleTheme={toggleTheme}
+        isSettingsOpen={isSettingsOpen}
+        onToggleSettings={() => setIsSettingsOpen((prev) => !prev)}
       />
 
-      <main className="main-stage">
+      <main className={`main-stage ${isSettingsOpen ? 'app-blurred' : ''}`}>
         <div className="main-container">
           <div className="chat-card">
             <ChatArea
@@ -117,7 +121,19 @@ export default function App() {
         </div>
       </main>
 
-      <Footer />
+      <div className={isSettingsOpen ? 'app-blurred' : ''}>
+        <Footer />
+      </div>
+
+      {isSettingsOpen && (
+        <SettingsPanel
+          userName={userName}
+          onSaveName={handleSaveName}
+          theme={theme}
+          onSetTheme={setTheme}
+          onClose={() => setIsSettingsOpen(false)}
+        />
+      )}
 
       {!userName && <NamePromptModal onSaveName={handleSaveName} />}
     </div>
