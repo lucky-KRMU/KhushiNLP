@@ -7,7 +7,8 @@ import NamePromptModal from './components/NamePromptModal';
 import SettingsPanel from './components/SettingsPanel';
 import './App.css';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || 'https://khushinlp-backend.onrender.com';
 
 const formatTime = () =>
   new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -144,7 +145,7 @@ export default function App() {
     } catch {
       setIsTyping(false);
       streamBotReply(
-        'Unable to reach the KhushiNLP backend at http://localhost:8000. Please start the FastAPI server and try again.'
+        'Unable to reach the KhushiNLP backend right now. If the Render server was asleep, please wait a few seconds and try again.'
       );
     }
   };
