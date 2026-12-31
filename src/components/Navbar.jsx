@@ -24,7 +24,7 @@ export default function Navbar({
           onClick={(e) => e.preventDefault()}
         >
           <img
-            src="/Logo.png"
+            src={`${import.meta.env.BASE_URL}Logo.png`}
             alt="KhushiNLP logo"
             className="brand-logo"
           />

@@ -36,7 +36,11 @@ export default function SettingsPanel({
       <section className="settings-panel">
         <div className="settings-header">
           <div className="settings-header-title">
-            <img src="/Logo.png" alt="KhushiNLP logo" className="settings-logo" />
+            <img
+              src={`${import.meta.env.BASE_URL}Logo.png`}
+              alt="KhushiNLP logo"
+              className="settings-logo"
+            />
             <div>
               <h2 id="settings-title">Settings</h2>
               <p className="settings-subtitle">Customize your KhushiNLP experience</p>

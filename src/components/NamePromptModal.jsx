@@ -18,7 +18,11 @@ export default function NamePromptModal({ onSaveName }) {
   return (
     <div className="name-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
       <div className="name-modal-bubble">
-        <img src="/Logo.png" alt="KhushiNLP logo" className="name-modal-logo" />
+        <img
+          src={`${import.meta.env.BASE_URL}Logo.png`}
+          alt="KhushiNLP logo"
+          className="name-modal-logo"
+        />
         <h2 id="name-modal-title" className="name-modal-title">
           Welcome to KhushiNLP
         </h2>

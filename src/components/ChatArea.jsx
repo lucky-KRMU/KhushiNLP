@@ -44,7 +44,7 @@ export default function ChatArea({ messages, isTyping, onSelectPrompt, userName 
               {!isUser && (
                 <div className="avatar avatar-bot">
                   <img
-                    src="/Logo.png"
+                    src={`${import.meta.env.BASE_URL}Logo.png`}
                     alt="KhushiNLP logo"
                     className="avatar-logo"
                   />
@@ -96,7 +96,7 @@ export default function ChatArea({ messages, isTyping, onSelectPrompt, userName 
           <div className="message-row message-row-bot" aria-live="polite">
             <div className="avatar avatar-bot">
               <img
-                src="/Logo.png"
+                src={`${import.meta.env.BASE_URL}Logo.png`}
                 alt="KhushiNLP logo"
                 className="avatar-logo"
               />
